@@ -1,0 +1,9 @@
+venv/
+.venv/
+.hypothesis/
+__pycache__/
+.pytest_cache/
+.coverage
+htmlcov/
+mutants/
+.DS_Store
