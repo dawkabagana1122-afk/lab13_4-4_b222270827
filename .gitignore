@@ -1,9 +1,12 @@
 venv/
 .venv/
-.hypothesis/
 __pycache__/
 .pytest_cache/
+.hypothesis/
 .coverage
-htmlcov/
 mutants/
+*.docx
+starter.zip
 .DS_Store
+.idea/
+.vscode/
