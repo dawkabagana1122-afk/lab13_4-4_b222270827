@@ -42,7 +42,7 @@ type_guess_top_n = 10
 store_test_before_execution = false
 
 [stopping]
-maximum_search_time = 120
+maximum_search_time = 60
 maximum_test_executions = -1
 maximum_statement_executions = -1
 maximum_slicing_time = 600
@@ -93,7 +93,7 @@ token_assembly_probability = 0.2
 max_assembled_tokens = 4
 
 [seeding]
-seed = 1796831256061008000
+seed = 1796891145610944000
 constant_seeding = true
 initial_population_seeding = false
 initial_population_data = ""

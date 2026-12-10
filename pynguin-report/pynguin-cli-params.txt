@@ -237,7 +237,7 @@ False
 --seeding.max_dynamic_pool_size
 50
 --seeding.seed
-1796831256061008000
+1796891145610944000
 --seeding.seed_from_archive
 False
 --seeding.seed_from_archive_mutations
@@ -278,7 +278,7 @@ True
 --stopping.maximum_module_execution_timeout
 5
 --stopping.maximum_search_time
-120
+60
 --stopping.maximum_slicing_time
 600
 --stopping.maximum_statement_executions

@@ -18,7 +18,7 @@
  "output_variables=[TargetModule, Coverage], configuration_id='', run_id='', "
  "project_name='', create_coverage_report=False, type_guess_top_n=10, "
  'store_test_before_execution=False), '
- 'stopping=StoppingConfiguration(maximum_search_time=120, '
+ 'stopping=StoppingConfiguration(maximum_search_time=60, '
  'maximum_test_executions=-1, maximum_statement_executions=-1, '
  'maximum_slicing_time=600, maximum_iterations=-1, '
  'maximum_test_execution_timeout=5, maximum_module_execution_timeout=5, '
@@ -41,7 +41,7 @@
  'faker_string_weight=0.3, fandango_string_weight=0.4, '
  'fandango_faker_string_weight=0.0, token_assembly_probability=0.2, '
  'max_assembled_tokens=4), '
- 'seeding=SeedingConfiguration(seed=1796831256061008000, '
+ 'seeding=SeedingConfiguration(seed=1796891145610944000, '
  'constant_seeding=True, initial_population_seeding=False, '
  "initial_population_data='', seeded_testcases_reuse_probability=0.9, "
  'initial_population_mutations=0, dynamic_constant_seeding=True, '
