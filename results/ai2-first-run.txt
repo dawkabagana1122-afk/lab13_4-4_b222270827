@@ -1,0 +1,32 @@
+...................................................F..........           [100%]
+=================================== FAILURES ===================================
+_________________ test_total_score_invalid_inputs[5-41-5-5-15] _________________
+
+att = 5, lab = 41, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            (-1, 20, 5, 5, 15),
+            (11, 20, 5, 5, 15),
+            (5, -1, 5, 5, 15),
+            (5, 41, 5, 5, 15),
+            (5, 20, -1, 5, 15),
+            (5, 20, 11, 5, 15),
+            (5, 20, 5, -1, 15),
+            (5, 20, 5, 11, 15),
+            (5, 20, 5, 5, -1),
+            (5, 20, 5, 5, 31),
+        ],
+    )
+    def test_total_score_invalid_inputs(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:162: Failed
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_total_score_invalid_inputs[5-41-5-5-15]
+1 failed, 61 passed in 0.12s
