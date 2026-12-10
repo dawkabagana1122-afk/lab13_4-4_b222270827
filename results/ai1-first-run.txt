@@ -1,0 +1,40 @@
+..........................................F......F                       [100%]
+=================================== FAILURES ===================================
+________________ test_total_score_out_of_range_raises[lab-high] ________________
+
+args = (0, 41, 0, 0, 0)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            pytest.param((-1, 0, 0, 0, 0), id="att-low"),
+            pytest.param((11, 0, 0, 0, 0), id="att-high"),
+            pytest.param((0, -1, 0, 0, 0), id="lab-low"),
+            pytest.param((0, 41, 0, 0, 0), id="lab-high"),
+            pytest.param((0, 0, -1, 0, 0), id="quiz1-low"),
+            pytest.param((0, 0, 11, 0, 0), id="quiz1-high"),
+            pytest.param((0, 0, 0, -1, 0), id="quiz2-low"),
+            pytest.param((0, 0, 0, 11, 0), id="quiz2-high"),
+            pytest.param((0, 0, 0, 0, -1), id="exam-low"),
+            pytest.param((0, 0, 0, 0, 31), id="exam-high"),
+        ],
+    )
+    def test_total_score_out_of_range_raises(args):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:112: Failed
+______________________ test_total_score_never_exceeds_100 ______________________
+
+    def test_total_score_never_exceeds_100():
+        # Спек: «Буцаах утга ҮРГЭЛЖ 0-100». Хамгийн их оролт + lab-ийг 50 болговол хүчингүй.
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai1/test_calc.py:118: Failed
+=========================== short test summary info ============================
+FAILED tests_ai1/test_calc.py::test_total_score_out_of_range_raises[lab-high]
+FAILED tests_ai1/test_calc.py::test_total_score_never_exceeds_100 - Failed: D...
+2 failed, 48 passed in 0.16s
