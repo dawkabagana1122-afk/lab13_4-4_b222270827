@@ -1,0 +1,33 @@
+...................................................x.................... [ 55%]
+........................................F................                [100%]
+=================================== FAILURES ===================================
+__________ test_total_score_fractional_out_of_range[5-40.001-5-5-15] ___________
+
+att = 5, lab = 40.001, quiz1 = 5, quiz2 = 5, exam = 15
+
+    @pytest.mark.parametrize(
+        "att, lab, quiz1, quiz2, exam",
+        [
+            (-0.001, 20, 5, 5, 15),
+            (10.001, 20, 5, 5, 15),
+            (5, -0.001, 5, 5, 15),
+            (5, 40.001, 5, 5, 15),
+            (5, 20, -0.001, 5, 15),
+            (5, 20, 10.001, 5, 15),
+            (5, 20, 5, -0.001, 15),
+            (5, 20, 5, 10.001, 15),
+            (5, 20, 5, 5, -0.001),
+            (5, 20, 5, 5, 30.001),
+        ],
+    )
+    def test_total_score_fractional_out_of_range(
+        att, lab, quiz1, quiz2, exam
+    ):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2/test_calc.py:343: Failed
+=========================== short test summary info ============================
+FAILED tests_ai2/test_calc.py::test_total_score_fractional_out_of_range[5-40.001-5-5-15]
+1 failed, 127 passed, 1 xfailed in 0.14s
