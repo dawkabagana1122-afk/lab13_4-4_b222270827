@@ -8,7 +8,7 @@ Oracle нь calc.py-ийн толгойн спецификаци. Ашиглас
   [МОНОТОН]  монотон чанар
 """
 import pytest
-from hypothesis import given, strategies as st
+from hypothesis import example, given, strategies as st
 
 import calc
 
@@ -120,8 +120,25 @@ def test_total_score_quiz_swap_invariant(args):
 
 # [АЛДАА] ТАЛБАР БҮРД: тэр талбарыг спекийн мужаас гадуур (доод ЭСВЭЛ дээд),
 # бусдыг нь хүчинтэй мужид үүсгэнэ → ValueError байх ёстой.
-@pytest.mark.parametrize("field", FIELDS)
+# B2: Hypothesis-ийн олсон сөрөг жишээг (lab = 40 + 1.0 = 41) @example-ээр тогтоосон —
+# .hypothesis/ нь gitignore-д тул clone дээр санамсаргүй хайлт түүнийг дахин олохгүй байж болно.
+# Нуугдсан алдаа: calc.py нь lab > 50 гэж шалгадаг (спек: 0-40). calc.py-г засахгүй тул
+# зөвхөн "lab" параметрт xfail(strict=True): алдаа засагдвал XPASS → улаан болно.
+LAB_BUG = pytest.mark.xfail(
+    strict=True,
+    reason="НУУГДСАН АЛДАА: total_score lab > 50 шалгадаг, спек 0-40 — lab=41 ValueError өгөхгүй",
+)
+
+
+@pytest.mark.parametrize(
+    "field", [pytest.param(f, marks=LAB_BUG) if f == "lab" else f for f in FIELDS]
+)
 @given(args=valid_total_args, below=st.booleans(), delta=nums(0.01, 20))
+@example(
+    args={"att": 0.0, "lab": 0.0, "quiz1": 0.0, "quiz2": 0.0, "exam": 0.0},
+    below=False,
+    delta=1.0,
+)
 def test_total_score_rejects_each_field_out_of_spec(field, args, below, delta):
     lo, hi = SPEC[field]
     bad = dict(args, **{field: lo - delta if below else hi + delta})

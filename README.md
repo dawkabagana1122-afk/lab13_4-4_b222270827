@@ -148,3 +148,48 @@ E       )
 #10 (`0 ≤ total ≤ 100`) шинж чанар энэ алдааг барьж чадаагүй. Учир нь тэр зөвхөн спецификацийн хүчинтэй мужид (lab ≤ 40) оролт үүсгэдэг тул алдаатай мужид хэзээ ч ордоггүй. Алдааг зөвхөн **заагийн гадна** туршсан алдааны гэрээ (#12) олсон.
 
 **Миний property-ийн алдаа (hallucination биш, өөрийн алдаа):** эхний хувилбарт `delta = floats(0, 20, exclude_min=True)` гэж бичсэн байсан. Тэгэхэд Hypothesis `field='att', delta=5e-324` гэсэн «сөрөг жишээ» гаргасан. `10 + 5e-324` нь float-оор дугуйрахдаа яг `10.0` болдог тул утга мужаас огт гараагүй. Энэ нь код биш, **тестийн** алдаа байсан. `delta`-ийн доод хязгаарыг 0.01 болгож зассаны дараа зөвхөн `lab` унасан. Hypothesis тестийн өөрийнх нь буруу таамаглалыг ч ингэж ил гаргадаг.
+
+### B2: Сөрөг жишээг `@example` + `xfail(strict=True)`-ээр тогтоосон
+
+Hypothesis-ийн олсон жишээ зөвхөн `.hypothesis/` санд хадгалагддаг. Энэ сан `.gitignore`-д байгаа тул багшийн clone дээр санамсаргүй хайлт тэр жишээг дахин олохгүй байж болно. Тиймээс сөрөг жишээг тестэд шууд бичиж тогтоосон. `calc.py`-г **засаагүй**.
+
+```python
+LAB_BUG = pytest.mark.xfail(
+    strict=True,
+    reason="НУУГДСАН АЛДАА: total_score lab > 50 шалгадаг, спек 0-40 — lab=41 ValueError өгөхгүй",
+)
+
+@pytest.mark.parametrize(
+    "field", [pytest.param(f, marks=LAB_BUG) if f == "lab" else f for f in FIELDS]
+)
+@given(args=valid_total_args, below=st.booleans(), delta=nums(0.01, 20))
+@example(
+    args={"att": 0.0, "lab": 0.0, "quiz1": 0.0, "quiz2": 0.0, "exam": 0.0},
+    below=False,
+    delta=1.0,
+)
+def test_total_score_rejects_each_field_out_of_spec(field, args, below, delta): ...
+```
+
+- `xfail` нь зөвхөн `lab` параметрт тавигдсан. Бусад 4 талбарын алдааны гэрээ ердийнхөөрөө шалгагдсаар байна. Тэдгээрт `@example` (жишээ нь att = 11) зөв `ValueError` өгдөг тул ногоон гарна.
+- `strict=True`-ийг шалгасан: репоны гадна хуулбар дээр `lab > 50`-г `lab > 40` болгож засаад ажиллуулахад `[lab]` тест XPASS болж **FAILED** гарсан (1 failed, 15 passed). Тэгэхээр алдаа засагдвал тэмдэглэгээг авах хэрэгтэйг тест өөрөө сануулна.
+
+```bash
+pytest tests_hypothesis --cov=calc --cov-branch --cov-report=term-missing \
+       --cov-report=json:results/cov-hypothesis.json 2>&1 | tee results/pytest-hypothesis.txt
+python covpct.py results/cov-hypothesis.json
+```
+
+```
+======================== 15 passed, 1 xfailed in 0.73s =========================
+results/cov-hypothesis.json: Line 38/39 = 97.4%  Branch 29/30 = 96.7%
+```
+
+| Хэмжүүр | Утга |
+|---|---|
+| Тест | 16 (15 passed, 1 xfailed) |
+| Line coverage | **97.4 %** (38/39) |
+| Branch coverage | **96.7 %** (29/30) |
+| Хамраагүй | `calc.py:63` — `raise ValueError("Лаб 0-40 хооронд")` |
+
+**Хамраагүй мөрийн учир:** `[lab]` тестийн `@example` эхэнд ажиллаж унадаг. Тэгмэгц Hypothesis санамсаргүй үүсгэлтээ зогсоодог тул `lab < 0` (доод тал) тохиолдол хэзээ ч ажиллахгүй, 63-р мөр хамрагдахгүй үлддэг. Өөрөөр хэлбэл яг алдаатай талбарын шалгалтын мөр л хамрагдаагүй. Гэвч энэ багц нуугдсан алдааг олсон цорын ганц арга бол Hypothesis. Харин Pynguin ижил 97.4 / 96.7 %-тай байж алдааг олоогүй. Хамралтын тоо ижил байхад алдаа олох чадвар огт өөр байна.
